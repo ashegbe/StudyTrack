@@ -55,7 +55,3 @@ Completing this project was hard. However, my understanding and practical applic
 ##### Future Improvement
 In the future, I would like to add a calendar to my web app. Maybe under the quote of the day, and add the assignments inside the calendar.
 
-
-### Future Work
-
-Future improvements include assignment priorities, calendar integration, deadline notifications, and productivity analytics.
