@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>StudyTrack | Student dashboard</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/script.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <div class="shell nav"><a class="brand" href="/">Study<span>Track</span></a><span id="greeting"></span><button
+                id="logout" hidden>Log out</button></div>
+    </header>
+    <main class="shell">
+        <p id="notice" role="status" aria-live="polite"></p>
+        <section id="auth" hidden class="panel auth">
+            <h1 id="auth-title">Welcome back</h1>
+            <p>Organize assignments and make progress every day.</p>
+            <form id="auth-form">
+                <div id="name-field" hidden><label for="username">Name</label><input id="username" maxlength="80"
+                        autocomplete="name"></div><label for="email">Email</label><input id="email" type="email"
+                    required autocomplete="email"><label for="password">Password</label><input id="password"
+                    type="password" required autocomplete="current-password"><button class="primary"
+                    id="auth-submit">Log in</button>
+            </form><button id="toggle-auth" class="link">Create an account</button>
+        </section>
+        <section id="dashboard" hidden>
+            <div class="hero">
+                <div>
+                    <p class="eyebrow">YOUR ACADEMIC WORKSPACE/TASKS</p>
+                    <h1>Dashboard</h1>
+                    <p>Stay organized and keep track of your assignments efficiently.</p>
+                </div><button class="primary" id="add-task">+ Click here to add a new assignment</button>
+            </div>
+            <section class="stats" aria-label="Assignment statistics">
+                <article class="panel"><span>Total assignments</span><strong id="total">0</strong></article>
+                <article class="panel"><span>Pending</span><strong id="pending">0</strong></article>
+                <article class="panel"><span>Completed</span><strong id="completed">0</strong></article>
+            </section>
+            <section class="panel" id="editor" hidden>
+                <h2 id="editor-title">
+                    <h2 id="editor-title">Click here to add a new assignment</h2>
+                    <form id="task-form"><label for="title">Assignment title</label><input id="title" maxlength="160"
+                            required>
+                        <div class="fields">
+                            <div><label for="course">Course</label><input id="course" maxlength="80"
+                                    placeholder="CSC 372">
+                            </div>
+                            <div><label for="due-date">Due date (optional)</label><input id="due-date" type="date">
+                            </div>
+                        </div><label class="check"><input id="done" type="checkbox"> Completed</label>
+                        <div class="actions"><button class="primary">Save assignment</button><button type="button"
+                                id="cancel">Cancel</button></div>
+                    </form>
+            </section>
+            <section class="panel assignments">
+                <div class="section-head">
+                    <h2>My assignments</h2><label for="filter" class="sr-only">Filter assignments</label><select
+                        id="filter">
+                        <option value="all">All assignments</option>
+                        <option value="pending">Pending</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                </div>
+                <ul id="tasks"></ul>
+            </section>
+            <aside class="panel quote">
+                <div class="section-head">
+                    <h2>Daily motivation</h2><button id="refresh-quote">New quote</button>
+                </div>
+                <blockquote id="quote">Loading inspiration…</blockquote>
+                <p id="quote-source" class="muted"></p>
+            </aside>
+        </section>
+    </main>
+    <footer class="shell">Made by Ash Egbe</footer>
+</body>
+
+</html>
